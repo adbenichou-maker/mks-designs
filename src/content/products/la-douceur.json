@@ -1,0 +1,13 @@
+{
+  "order": 2,
+  "title": "La douceur",
+  "category": "t-shirt",
+  "technique": "Peinture sur fond bleu",
+  "print": "Imprimé au dos",
+  "color": "T-shirt blanc",
+  "image": "../../assets/products/la-douceur.png",
+  "imageAlt": "T-shirt blanc vu de dos, imprimé d’une peinture : deux silhouettes face à face, l’une verte tenant une fleur rouge, l’autre brune, sur fond bleu",
+  "sizes": ["XS", "S", "M", "L", "XL"],
+  "price": 35,
+  "edition": 50
+}

@@ -1,0 +1,13 @@
+{
+  "order": 1,
+  "title": "La foule",
+  "category": "t-shirt",
+  "technique": "Encre de Chine",
+  "print": "Imprimé au dos",
+  "color": "T-shirt blanc",
+  "image": "../../assets/products/la-foule.png",
+  "imageAlt": "T-shirt blanc vu de dos, imprimé d’une peinture en noir et gris représentant une foule de silhouettes",
+  "sizes": ["XS", "S", "M", "L", "XL"],
+  "price": 35,
+  "edition": 50
+}

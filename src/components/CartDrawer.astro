@@ -1,0 +1,173 @@
+---
+import { getImage } from 'astro:assets';
+import { getTshirts, productUrl } from '../lib/products';
+import { site } from '../lib/site';
+import { url } from '../lib/url';
+
+// The cart only stores ids, sizes and quantities; names and prices come from here.
+const catalogue = Object.fromEntries(
+  await Promise.all(
+    (await getTshirts()).map(async (product) => {
+      const thumbnail = await getImage({ src: product.data.image, width: 200 });
+      const { title, price } = product.data;
+      return [product.id, { title, price, href: productUrl(product), image: thumbnail.src }];
+    }),
+  ),
+);
+---
+
+<dialog data-cart data-email={site.email} aria-labelledby="cart-title">
+  <div class="panel">
+    <header>
+      <h2 id="cart-title">Panier</h2>
+      <button class="link" type="button" data-cart-close>Fermer</button>
+    </header>
+
+    <div class="empty" data-cart-empty>
+      <p>Votre panier est vide.</p>
+      <a class="link" href={url('/#t-shirts')} data-cart-close data-drawn>Voir les t-shirts</a>
+    </div>
+
+    <ul role="list" data-cart-lines></ul>
+
+    <div class="checkout" data-cart-checkout hidden>
+      <p class="total" data-cart-total hidden><span>Total hors livraison</span><span data-cart-amount></span></p>
+      <p>La commande part par e-mail. Je vous réponds pour la livraison et le règlement.</p>
+      <a class="button" data-cart-order>Commander par e-mail</a>
+    </div>
+  </div>
+
+  <template data-cart-line>
+    <li>
+      <img alt="" width="100" height="100" />
+      <div>
+        <a class="work-title" data-title></a>
+        <p>Taille <span data-size></span></p>
+        <p data-price></p>
+        <div class="quantity">
+          <button type="button" data-step="-1">−</button>
+          <span data-quantity></span>
+          <button type="button" data-step="1">+</button>
+        </div>
+      </div>
+      <button class="link" type="button" data-remove>Retirer</button>
+    </li>
+  </template>
+</dialog>
+
+<script is:inline type="application/json" id="catalogue" set:html={JSON.stringify(catalogue)} />
+<script>
+  import '../scripts/cart-drawer';
+</script>
+
+<style>
+  dialog {
+    width: min(30rem, 100%);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--line);
+    background: var(--black);
+    color: var(--white);
+  }
+
+  dialog[open] {
+    animation: slide 0.35s var(--ease);
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+  }
+
+  @keyframes slide {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 1.5rem;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 1.5rem;
+  }
+
+  h2 {
+    font-size: var(--text-l);
+  }
+
+  ul {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 6.25rem 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-s);
+  }
+
+  li .work-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .quantity {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.75rem;
+    border: 1px solid var(--white);
+  }
+
+  .quantity button {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .quantity button:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .quantity span {
+    min-width: 1.5rem;
+    text-align: center;
+  }
+
+  .checkout {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+    background: var(--black);
+    font-size: var(--text-s);
+  }
+
+  .total {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-l);
+  }
+
+  [hidden] {
+    display: none;
+  }
+</style>

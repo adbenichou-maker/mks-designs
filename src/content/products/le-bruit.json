@@ -1,0 +1,13 @@
+{
+  "order": 4,
+  "title": "Le bruit",
+  "category": "t-shirt",
+  "technique": "Collage et pastel gras",
+  "print": "Imprimé au dos",
+  "color": "T-shirt noir",
+  "image": "../../assets/products/le-bruit.png",
+  "imageAlt": "T-shirt noir vu de dos, imprimé de cinq silhouettes en collage : visages colorés au pastel sur de longues jambes blanches et des corps rouges qui partent du bas du t-shirt",
+  "sizes": ["XS", "S", "M", "L", "XL"],
+  "price": 35,
+  "edition": 50
+}

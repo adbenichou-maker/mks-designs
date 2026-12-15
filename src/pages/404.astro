@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="Page introuvable">
+  <section class="wrap">
+    <h1>Cette page n’existe pas</h1>
+    <a class="link" href={url('/#t-shirts')} data-drawn>Voir les t-shirts</a>
+  </section>
+</BaseLayout>
+
+<style>
+  section {
+    min-height: 60vh;
+    padding-block: var(--section);
+  }
+
+  h1 {
+    margin-bottom: 1.5rem;
+    font-size: var(--text-xl);
+  }
+</style>

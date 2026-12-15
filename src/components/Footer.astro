@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { url } from '../lib/url';
+---
+
+<footer class="wrap">
+  <a href={url('/')} aria-label="MKS, accueil">
+    <Image src={logo} alt="" width={280} />
+  </a>
+  <nav aria-label="Pied de page">
+    <a class="link" href={url('/#t-shirts')}>T-shirts</a>
+    <a class="link" href={url('/#atelier')}>L’atelier</a>
+    <a class="link" href={url('/#contact')}>Contact</a>
+    <a class="link" href={url('/mentions-legales/')}>Mentions légales</a>
+  </nav>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem 3rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-s);
+  }
+
+  img {
+    width: 120px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+</style>

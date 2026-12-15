@@ -1,0 +1,136 @@
+---
+import { getImage, Image } from 'astro:assets';
+import ProductCard from '../../components/ProductCard.astro';
+import ProductInfo from '../../components/ProductInfo.astro';
+import PurchaseForm from '../../components/PurchaseForm.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPrice } from '../../lib/price';
+import { getTshirts, type Product } from '../../lib/products';
+
+export async function getStaticPaths() {
+  const products = await getTshirts();
+  return products.map((product) => ({
+    params: { slug: product.id },
+    props: { product, others: products.filter(({ id }) => id !== product.id) },
+  }));
+}
+
+interface Props {
+  product: Product;
+  others: Product[];
+}
+
+const { product, others } = Astro.props;
+const { title, technique, print, color, image, imageAlt, price, edition } = product.data;
+const shareImage = await getImage({ src: image, width: 864, format: 'png' });
+---
+
+<BaseLayout
+  title={title}
+  description={`${title}, ${technique.toLowerCase()}. ${color}, ${print.toLowerCase()}.`}
+  shareImage={shareImage.src}
+>
+  <article class="wrap">
+    <Image
+      src={image}
+      alt={imageAlt}
+      widths={[480, 864]}
+      sizes="(max-width: 55rem) 92vw, 60vw"
+      loading="eager"
+      fetchpriority="high"
+      style={`view-transition-name: ${product.id}`}
+    />
+    <div class="details">
+      <h1 class="work-title">{title}</h1>
+      <div>
+        <p>{technique}</p>
+        <p>{color}</p>
+        <p>{print}</p>
+        {edition !== null && <p>Édition limitée à {edition} exemplaires</p>}
+      </div>
+      {price !== null && <p class="price">{formatPrice(price)}</p>}
+      <PurchaseForm product={product} />
+      <ProductInfo />
+    </div>
+  </article>
+
+  <section class="wrap">
+    <h2>Les autres t-shirts</h2>
+    <ul role="list">
+      {
+        others.map((other) => (
+          <li>
+            <ProductCard product={other} sizes="(max-width: 55rem) 46vw, 22vw" />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: start;
+    padding-bottom: var(--section);
+  }
+
+  article > img {
+    width: 100%;
+    max-height: calc(100dvh - 6rem);
+    object-fit: contain;
+  }
+
+  /* The shirt stays in view while the details scroll */
+  @media (min-width: 55.01rem) {
+    article > img {
+      position: sticky;
+      top: 5rem;
+    }
+  }
+
+  .details {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: clamp(0rem, 4vw, 4rem);
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 1.8rem + 3.6vw, 5rem);
+  }
+
+  .price {
+    font-size: var(--text-l);
+  }
+
+  section {
+    padding-bottom: var(--section);
+  }
+
+  h2 {
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-l);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem clamp(1rem, 2.5vw, 2.5rem);
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 55rem) {
+    article {
+      grid-template-columns: 1fr;
+    }
+
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

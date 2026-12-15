@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { formatPrice } from '../lib/price';
+import { productUrl, type Product } from '../lib/products';
+
+interface Props {
+  product: Product;
+  sizes: string;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { product, sizes, headingLevel: Heading = 'h3' } = Astro.props;
+const { title, technique, color, image, imageAlt, price } = product.data;
+---
+
+<a href={productUrl(product)}>
+  <Image
+    src={image}
+    alt={imageAlt}
+    widths={[400, 640, 864]}
+    sizes={sizes}
+    style={`view-transition-name: ${product.id}`}
+  />
+  <div class="label">
+    <Heading class="work-title"><span class="link">{title}</span></Heading>
+    <p>{technique}</p>
+    <p>{color}</p>
+    {price !== null && <p>{formatPrice(price)}</p>}
+  </div>
+</a>
+
+<style>
+  a {
+    display: block;
+  }
+
+  img {
+    width: 100%;
+    transition: transform 0.6s var(--ease);
+  }
+
+  a:hover img {
+    transform: translateY(-1.5%);
+  }
+
+  .label {
+    padding-inline: 3%;
+    font-size: var(--text-s);
+  }
+
+  .work-title {
+    margin-bottom: 0.375rem;
+    font-size: var(--text-l);
+  }
+</style>

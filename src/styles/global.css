@@ -1,0 +1,174 @@
+:root {
+  --black: #000;
+  --white: #fff;
+  --line: #333;
+
+  --font: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --text-s: 0.9375rem;
+  --text-m: 1.0625rem;
+  --text-l: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --text-xl: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(4.5rem, 10vw, 9rem);
+  --ease: cubic-bezier(0.6, 0, 0.2, 1);
+
+  /* Pencil zigzag taken from the rays of the logo */
+  --zigzag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='8' viewBox='0 0 46 8'%3E%3Cpath d='M0 5L4 1.5L7 6.5L12 2L15 7L20 1L24 6L28 2.5L32 7L37 1.5L41 6.5L46 5' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--black);
+}
+
+body {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: var(--text-m);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--white);
+  color: var(--black);
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+
+.work-title {
+  font-style: italic;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Text link: a pencil line is scribbled under it on hover */
+.link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.375rem;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.125rem;
+  height: 8px;
+  background: var(--zigzag) repeat-x left center;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s var(--ease);
+}
+
+.link:hover::after,
+.link:focus-visible::after,
+.link[data-drawn]::after,
+a:hover .link::after {
+  clip-path: inset(0);
+}
+
+.button {
+  display: block;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--white);
+  background: var(--white);
+  color: var(--black);
+  font-weight: 500;
+  text-align: center;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.button:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* Shirts glide from the grid to their own page where supported */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

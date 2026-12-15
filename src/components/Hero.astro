@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+---
+
+<section class="wrap">
+  <h1>
+    <Image src={logo} alt="MKS" widths={[640, 1000, 1562]} sizes="92vw" loading="eager" fetchpriority="high" />
+  </h1>
+  <div class="intro">
+    <p>Pour que les créations voyagent plus loin que les murs.</p>
+    <a class="link" href="#t-shirts" data-drawn>Voir les t-shirts</a>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  img {
+    width: 100%;
+    animation: scribble 1.6s var(--ease) 0.15s backwards;
+  }
+
+  @keyframes scribble {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem 3rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  p {
+    max-width: 24ch;
+    font-size: var(--text-xl);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+</style>

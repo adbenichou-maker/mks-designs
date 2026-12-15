@@ -1,0 +1,13 @@
+{
+  "order": 3,
+  "title": "Le tumultueux",
+  "category": "t-shirt",
+  "technique": "Peinture sur toile, camaïeu de bleus",
+  "print": "Imprimé au dos",
+  "color": "T-shirt gris",
+  "image": "../../assets/products/le-tumultueux.png",
+  "imageAlt": "T-shirt gris foncé vu de dos, imprimé d’une peinture abstraite carrée faite de larges traits bleus et blancs entremêlés",
+  "sizes": ["XS", "S", "M", "L", "XL"],
+  "price": 35,
+  "edition": 50
+}

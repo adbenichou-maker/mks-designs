@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/atelier/maelle-terrasse.jpg';
+---
+
+<section class="wrap" id="atelier">
+  <Image
+    src={photo}
+    alt="Maëlle assise en terrasse au soleil, devant une table bleue couverte de feutres et d’un carnet de croquis"
+    widths={[480, 800, 1000]}
+    sizes="(max-width: 45rem) 92vw, 46vw"
+  />
+  <div class="text">
+    <h2>L’atelier</h2>
+    <p class="lead">
+      Je viens de deux pays qui ne se ressemblent pas et que j’aime pareil. Alors j’ai posé mon
+      atelier entre les deux, à Madrid.
+    </p>
+    <p>J’y peins, je colle, je dessine au pastel gras ou sec, avec les doigts souvent.</p>
+    <p>
+      Je raconte la rencontre, l’amour, ce qui me traverse. Les couleurs du Maroc, ses parfums, ses
+      langues mêlées au français, les gens d’un jour et la nature qui m’entoure.
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    padding-block: var(--section);
+  }
+
+  img {
+    width: 100%;
+  }
+
+  .text {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 34rem;
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: var(--text-xl);
+  }
+
+  .lead {
+    font-size: var(--text-l);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  @media (max-width: 45rem) {
+    section {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

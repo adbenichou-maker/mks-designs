@@ -1,0 +1,60 @@
+---
+import ProductCard from './ProductCard.astro';
+import { getTshirts } from '../lib/products';
+
+const products = await getTshirts();
+---
+
+<section class="wrap" id="t-shirts">
+  <h2>Les t-shirts</h2>
+  <ul role="list">
+    {
+      products.map((product) => (
+        <li>
+          <ProductCard product={product} sizes="(max-width: 45rem) 92vw, 48vw" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    padding-bottom: var(--section);
+  }
+
+  h2 {
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-xl);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 3vw, 3rem);
+    margin: clamp(1.5rem, 3vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Rows of two large pieces, then three smaller ones */
+  li {
+    grid-column: span 2;
+  }
+
+  li:nth-child(5n + 1),
+  li:nth-child(5n + 2) {
+    grid-column: span 3;
+  }
+
+  @media (max-width: 45rem) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+
+    li:nth-child(n) {
+      grid-column: auto;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/mark.png';
+import { url } from '../lib/url';
+---
+
+<header class="wrap">
+  <a class="home" href={url('/')} aria-label="MKS, accueil">
+    <Image src={mark} alt="" height={104} loading="eager" />
+  </a>
+  <nav aria-label="Navigation principale">
+    <a class="link" href={url('/#t-shirts')}>T-shirts</a>
+    <a class="link" href={url('/#atelier')}>L’atelier</a>
+    <a class="link contact" href={url('/#contact')}>Contact</a>
+    <button class="link" type="button" data-cart-open aria-haspopup="dialog">
+      Panier (<span data-cart-count>0</span>)
+    </button>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 0.875rem;
+    background: var(--black);
+    view-transition-name: header;
+  }
+
+  .home img {
+    width: auto;
+    height: 52px;
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(1.125rem, 3vw, 2.5rem);
+    font-size: var(--text-s);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 30rem) {
+    .contact {
+      display: none;
+    }
+  }
+</style>

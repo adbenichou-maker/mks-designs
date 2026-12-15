@@ -1,0 +1,82 @@
+---
+import type { Product } from '../lib/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<form data-purchase={product.id} novalidate>
+  <fieldset>
+    <legend>Taille</legend>
+    <div class="sizes">
+      {
+        product.data.sizes.map((size) => (
+          <label>
+            <input class="visually-hidden" type="radio" name="size" value={size} />
+            <span>{size}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <p class="error" role="alert" data-error></p>
+  <button class="button" type="submit">Ajouter au panier</button>
+</form>
+
+<script>
+  import '../scripts/purchase-form';
+</script>
+
+<style>
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+  }
+
+  .sizes {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  label {
+    position: relative;
+    flex: 1;
+  }
+
+  label span {
+    display: block;
+    padding-block: 0.75rem;
+    border: 1px solid var(--white);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  label:hover span,
+  input:checked + span {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+  }
+
+  .error {
+    min-height: 1.5em;
+    margin-block: 0.5rem;
+    font-size: var(--text-s);
+  }
+</style>

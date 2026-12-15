@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/familjen-grotesk/wght.css';
+import '@fontsource-variable/familjen-grotesk/wght-italic.css';
+import '../styles/global.css';
+import CartDrawer from '../components/CartDrawer.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { isPlaceholder } from '../lib/product-info';
+import { site } from '../lib/site';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Site-relative path of the social sharing image. */
+  shareImage?: string;
+}
+
+if (site.indexable && isPlaceholder) {
+  throw new Error('src/lib/product-info.ts still holds placeholder content.');
+}
+
+const { title, description = site.description, shareImage } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.title;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {shareImage && <meta property="og:image" content={new URL(shareImage, Astro.site)} />}
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <CartDrawer />
+  </body>
+</html>

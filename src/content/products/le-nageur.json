@@ -1,0 +1,13 @@
+{
+  "order": 5,
+  "title": "Le nageur",
+  "category": "t-shirt",
+  "technique": "Pastel sur papier",
+  "print": "Imprimé au dos",
+  "color": "T-shirt blanc",
+  "image": "../../assets/products/le-nageur.png",
+  "imageAlt": "T-shirt blanc vu de dos, imprimé d’un poisson-ange bleu au pastel sur fond bleu pâle",
+  "sizes": ["XS", "S", "M", "L", "XL"],
+  "price": 35,
+  "edition": 50
+}

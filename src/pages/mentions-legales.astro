@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+
+// To complete before launch: postal address, business registration number,
+// and the host once the site leaves GitHub Pages.
+---
+
+<BaseLayout title="Mentions légales">
+  <article class="wrap">
+    <h1>Mentions légales</h1>
+
+    <h2>Éditrice du site</h2>
+    <p>
+      {site.owner}<br />
+      Adresse : à compléter<br />
+      Numéro d’immatriculation : à compléter<br />
+      E-mail : <a class="link" href={`mailto:${site.email}`} data-drawn>{site.email}</a>
+    </p>
+    <p>Responsable de la publication : {site.owner}</p>
+
+    <h2>Hébergement</h2>
+    <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+      Les œuvres, les textes, les photographies et le logo présentés sur ce site ne peuvent pas être
+      reproduits sans l’accord écrit de {site.owner}.
+    </p>
+
+    <h2>Données personnelles</h2>
+    <p>
+      Ce site ne dépose pas de cookies et ne mesure pas votre visite. Le contenu de votre panier reste
+      enregistré dans votre navigateur. Si vous commandez ou écrivez par e-mail, vos coordonnées
+      servent à vous répondre et à traiter votre commande. Pour les consulter, les corriger ou les
+      faire supprimer, écrivez à {site.email}.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    padding-block: clamp(2rem, 5vw, 4rem) var(--section);
+  }
+
+  h1 {
+    font-size: var(--text-xl);
+  }
+
+  h2 {
+    margin: 2.5rem 0 0.75rem;
+    font-size: var(--text-l);
+  }
+
+  p {
+    max-width: 65ch;
+  }
+
+  p + p {
+    margin-top: 0.75rem;
+  }
+</style>
